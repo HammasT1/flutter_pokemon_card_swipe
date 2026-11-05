@@ -1,22 +1,36 @@
 <div align="center">
 
-<img src="assets/images/pokemon.png" alt="Pokémon" width="260">
+<img src="assets/readme/banner.svg" alt="Pokémon Swipe" width="100%">
 
-# Pokémon Swipe
+<br>
 
-**A Flutter Pokémon showcase with liquid swipe transitions, animated Pokédex cards, type badges, and base-stat bars.**
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=900&color=F9A825&center=true&vCenter=true&width=640&lines=Liquid+swipe+between+Pok%C3%A9mon+%E2%9A%A1;Animated+Pok%C3%A9dex+cards+%F0%9F%94%A5;Type+badges+and+base-stat+bars+%F0%9F%92%A7;Built+with+Flutter+%26+Dart+%F0%9F%8C%BF" alt="Typing animation">
+
+<br><br>
 
 [![CI](https://github.com/HammasT1/flutter_pokemon_card_swipe/actions/workflows/ci.yml/badge.svg)](https://github.com/HammasT1/flutter_pokemon_card_swipe/actions/workflows/ci.yml)
-![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-3.6+-0175C2?logo=dart&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-3DDC84?logo=android&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Flutter](https://img.shields.io/badge/Flutter-3.x-4FC3F7?style=for-the-badge&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3.6+-0288D1?style=for-the-badge&logo=dart&logoColor=white)
+![Platform](https://img.shields.io/badge/Android%20%7C%20iOS-388E3C?style=for-the-badge&logo=android&logoColor=white)
+![License](https://img.shields.io/badge/MIT-F9A825?style=for-the-badge)
 
-[**View on GitHub**](https://github.com/HammasT1/flutter_pokemon_card_swipe) · [Report an issue](https://github.com/HammasT1/flutter_pokemon_card_swipe/issues)
+[**⚡ View on GitHub**](https://github.com/HammasT1/flutter_pokemon_card_swipe) · [🐞 Report an issue](https://github.com/HammasT1/flutter_pokemon_card_swipe/issues)
+
+<br>
+
+<img src="assets/readme/divider.svg" width="100%" height="8" alt="">
+
+<br>
+
+<sub>
+<img src="https://img.shields.io/badge/Electric-F9A825?style=flat-square" alt="Electric">
+<img src="https://img.shields.io/badge/Fire-E64A19?style=flat-square" alt="Fire">
+<img src="https://img.shields.io/badge/Water-1565C0?style=flat-square" alt="Water">
+<img src="https://img.shields.io/badge/Grass-2E7D32?style=flat-square" alt="Grass">
+<img src="https://img.shields.io/badge/Poison-7B1FA2?style=flat-square" alt="Poison">
+</sub>
 
 </div>
-
----
 
 ## 🎬 Preview
 

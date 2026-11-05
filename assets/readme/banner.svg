@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFEA00"><animate attributeName="stop-color" values="#FFEA00;#FF7043;#4FC3F7;#81C784;#FFEA00" dur="12s" repeatCount="indefinite"/></stop>
+      <stop offset="100%" stop-color="#F9A825"><animate attributeName="stop-color" values="#F9A825;#D32F2F;#0288D1;#388E3C;#F9A825" dur="12s" repeatCount="indefinite"/></stop>
+    </linearGradient>
+    <clipPath id="clip"><rect width="900" height="260" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="900" height="260" fill="url(#bg)"/>
+    <path fill="#fff" fill-opacity="0.18" d="M0 190 C150 140 300 240 450 190 S750 140 900 190 V260 H0Z">
+      <animate attributeName="d" dur="6s" repeatCount="indefinite"
+        values="M0 190 C150 140 300 240 450 190 S750 140 900 190 V260 H0Z;M0 190 C150 240 300 140 450 190 S750 240 900 190 V260 H0Z;M0 190 C150 140 300 240 450 190 S750 140 900 190 V260 H0Z"/>
+    </path>
+    <path fill="#fff" fill-opacity="0.12" d="M0 215 C200 180 300 250 500 215 S750 190 900 220 V260 H0Z">
+      <animate attributeName="d" dur="8s" repeatCount="indefinite"
+        values="M0 215 C200 180 300 250 500 215 S750 190 900 220 V260 H0Z;M0 215 C200 250 300 180 500 215 S750 245 900 215 V260 H0Z;M0 215 C200 180 300 250 500 215 S750 190 900 220 V260 H0Z"/>
+    </path>
+    <g transform="translate(790 70)">
+      <animateTransform attributeName="transform" type="translate" values="790 70;790 55;790 70" dur="3s" repeatCount="indefinite"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
+        <circle r="46" fill="#fff"/>
+        <path d="M-46 0 A46 46 0 0 1 46 0Z" fill="#D32F2F"/>
+        <rect x="-46" y="-4" width="92" height="8" fill="#212121"/>
+        <circle r="46" fill="none" stroke="#212121" stroke-width="5"/>
+        <circle r="14" fill="#fff" stroke="#212121" stroke-width="5"/>
+      </g>
+    </g>
+    <g fill="#fff" fill-opacity="0.7">
+      <circle cx="90" cy="60" r="4"><animate attributeName="cy" values="60;40;60" dur="4s" repeatCount="indefinite"/></circle>
+      <circle cx="640" cy="40" r="3"><animate attributeName="cy" values="40;70;40" dur="5s" repeatCount="indefinite"/></circle>
+      <circle cx="560" cy="170" r="5"><animate attributeName="cy" values="170;145;170" dur="3.5s" repeatCount="indefinite"/></circle>
+    </g>
+    <text x="60" y="125" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="800" fill="#212121">Pokémon Swipe
+      <animate attributeName="opacity" values="0;1" dur="1.2s" fill="freeze"/>
+    </text>
+    <text x="62" y="165" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#212121" fill-opacity="0.8">Liquid swipe · Animated Pokédex · Type-themed gradients
+      <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.5;1" dur="2s" fill="freeze"/>
+    </text>
+  </g>
+</svg>
