@@ -45,7 +45,8 @@
 | | Feature | Description |
 |---|---|---|
 | 🌊 | **Liquid swipe navigation** | Move between Pokémon with a fluid, liquid-reveal page transition and a Poké Ball swipe handle. |
-| 🎬 | **Entry animations** | The name, image, and button slide and fade in each time a page becomes active. |
+| 🎬 | **Entry animations** | The name, badges, and image animate in when the app opens, and the button slides in on each new page. |
+| 🪄 | **Swipe parallax** | The image, name, badges, button, and particles move at different speeds as you swipe, creating a sense of depth. |
 | ✨ | **Type particles** | Sparks, embers, bubbles, leaves, and poison bubbles move behind each Pokémon to match its types. |
 | 🏷️ | **Type badges** | Color-coded chips for each type, including dual types like Grass / Poison. |
 | 📖 | **Pokédex dialog** | An animated card with type, ability, height, weight, and a short description. |
@@ -107,6 +108,7 @@ lib/
 │   └── pokemon_screen.dart    # LiquidSwipe screen + page indicator
 ├── widgets/
 │   ├── pokemon_page.dart      # Animated page for a single Pokémon
+│   ├── parallax_layer.dart    # Moves a layer as you swipe
 │   ├── type_badge.dart        # Color-coded type chip
 │   ├── type_particles.dart    # Animated particles for each type
 │   ├── stat_bar.dart          # Animated base-stat bar
@@ -142,6 +144,7 @@ PokemonModel(
 
 - [Flutter](https://flutter.dev) & [Dart](https://dart.dev)
 - [liquid_swipe](https://pub.dev/packages/liquid_swipe) for the page transitions
+- [provider](https://pub.dev/packages/provider) to read the swipe progress for the parallax
 
 ## 👤 Author
 

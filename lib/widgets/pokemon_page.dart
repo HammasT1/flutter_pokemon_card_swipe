@@ -1,80 +1,65 @@
 import 'package:flutter/material.dart';
 import '../dialogs/pokemon_dialog.dart';
 import '../models/pokemon_model.dart';
+import 'parallax_layer.dart';
 import 'type_badge.dart';
 import 'type_particles.dart';
 
-class PokemonPage extends StatefulWidget {
+class PokemonPage extends StatelessWidget {
+  // How far each layer moves during a swipe. Higher values look closer.
+  static const double _particleDepth = 0.08;
+  static const double _buttonDepth = 0.15;
+  static const double _badgeDepth = 0.2;
+  static const double _nameDepth = 0.3;
+  static const double _imageDepth = 0.5;
+
   final PokemonModel pokemon;
+  final int pageIndex;
   final bool isActive;
+
+  /// Plays once when the app opens. After that, the parallax brings pages in.
+  final Animation<double> introAnimation;
+
+  /// Plays each time this page becomes active.
+  final Animation<double> buttonAnimation;
 
   const PokemonPage({
     super.key,
     required this.pokemon,
+    required this.pageIndex,
     required this.isActive,
+    required this.introAnimation,
+    required this.buttonAnimation,
   });
 
-  @override
-  State<PokemonPage> createState() => _PokemonPageState();
-}
-
-class _PokemonPageState extends State<PokemonPage>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 800),
-    );
-
-    if (widget.isActive) {
-      _controller.forward();
-    }
-  }
-
-  @override
-  void didUpdateWidget(covariant PokemonPage oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.isActive && !oldWidget.isActive) {
-      _controller.reset();
-      _controller.forward();
-    } else if (!widget.isActive && oldWidget.isActive) {
-      _controller.reset();
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
+  Widget _parallax({required double depth, required Widget child}) {
+    return ParallaxLayer(pageIndex: pageIndex, depth: depth, child: child);
   }
 
   @override
   Widget build(BuildContext context) {
-    final nameAnimation = Tween<Offset>(
-      begin: const Offset(0, -0.4),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+    final namePosition = introAnimation.drive(
+      Tween(begin: const Offset(0, -0.4), end: Offset.zero)
+          .chain(CurveTween(curve: Curves.easeOut)),
+    );
+    final imagePosition = introAnimation.drive(
+      Tween(begin: const Offset(0, 0.5), end: Offset.zero)
+          .chain(CurveTween(curve: Curves.easeOutBack)),
+    );
+    final buttonPosition = buttonAnimation.drive(
+      Tween(begin: const Offset(0, 1), end: Offset.zero)
+          .chain(CurveTween(curve: Curves.easeOut)),
+    );
 
-    final imageAnimation = Tween<Offset>(
-      begin: const Offset(0, 0.5),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
-
-    final buttonAnimation = Tween<Offset>(
-      begin: const Offset(0, 1),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+    // Extends the particles past the screen so their edges never show.
+    final particleBleed = ParallaxLayer.maxOffset(context, _particleDepth);
 
     return Container(
       width: double.infinity,
       height: double.infinity,
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: widget.pokemon.gradient,
+          colors: pokemon.gradient,
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -82,10 +67,17 @@ class _PokemonPageState extends State<PokemonPage>
       child: Stack(
         alignment: Alignment.center,
         children: [
-          Positioned.fill(
-            child: TypeParticles(
-              types: widget.pokemon.types,
-              isActive: widget.isActive,
+          Positioned(
+            top: 0,
+            bottom: 0,
+            left: -particleBleed,
+            right: -particleBleed,
+            child: _parallax(
+              depth: _particleDepth,
+              child: TypeParticles(
+                types: pokemon.types,
+                isActive: isActive,
+              ),
             ),
           ),
           Positioned(
@@ -100,23 +92,26 @@ class _PokemonPageState extends State<PokemonPage>
           ),
           Positioned(
             top: 150,
-            child: SlideTransition(
-              position: nameAnimation,
-              child: FadeTransition(
-                opacity: _controller,
-                child: Text(
-                  widget.pokemon.name,
-                  style: TextStyle(
-                    fontSize: 40,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                    shadows: [
-                      Shadow(
-                        blurRadius: 20,
-                        color: Colors.black.withValues(alpha: 0.6),
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
+            child: _parallax(
+              depth: _nameDepth,
+              child: SlideTransition(
+                position: namePosition,
+                child: FadeTransition(
+                  opacity: introAnimation,
+                  child: Text(
+                    pokemon.name,
+                    style: TextStyle(
+                      fontSize: 40,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                      shadows: [
+                        Shadow(
+                          blurRadius: 20,
+                          color: Colors.black.withValues(alpha: 0.6),
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -124,28 +119,34 @@ class _PokemonPageState extends State<PokemonPage>
           ),
           Positioned(
             top: 210,
-            child: FadeTransition(
-              opacity: _controller,
-              child: Row(
-                children: widget.pokemon.types
-                    .map((type) => Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          child: TypeBadge(type: type),
-                        ))
-                    .toList(),
+            child: _parallax(
+              depth: _badgeDepth,
+              child: FadeTransition(
+                opacity: introAnimation,
+                child: Row(
+                  children: pokemon.types
+                      .map((type) => Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: TypeBadge(type: type),
+                          ))
+                      .toList(),
+                ),
               ),
             ),
           ),
           Positioned.fill(
             child: Padding(
               padding: const EdgeInsets.only(top: 250, bottom: 120),
-              child: SlideTransition(
-                position: imageAnimation,
-                child: FadeTransition(
-                  opacity: _controller,
-                  child: Image.asset(
-                    widget.pokemon.image,
-                    fit: BoxFit.contain,
+              child: _parallax(
+                depth: _imageDepth,
+                child: SlideTransition(
+                  position: imagePosition,
+                  child: FadeTransition(
+                    opacity: introAnimation,
+                    child: Image.asset(
+                      pokemon.image,
+                      fit: BoxFit.contain,
+                    ),
                   ),
                 ),
               ),
@@ -153,25 +154,28 @@ class _PokemonPageState extends State<PokemonPage>
           ),
           Positioned(
             bottom: 50,
-            child: SlideTransition(
-              position: buttonAnimation,
-              child: FadeTransition(
-                opacity: _controller,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black.withValues(alpha: 0.7),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+            child: _parallax(
+              depth: _buttonDepth,
+              child: SlideTransition(
+                position: buttonPosition,
+                child: FadeTransition(
+                  opacity: buttonAnimation,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.black.withValues(alpha: 0.7),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 12),
                     ),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 24, vertical: 12),
-                  ),
-                  onPressed: () {
-                    PokemonDialog.show(context, widget.pokemon);
-                  },
-                  child: Text(
-                    widget.pokemon.buttonText,
-                    style: const TextStyle(fontSize: 18, color: Colors.white),
+                    onPressed: () {
+                      PokemonDialog.show(context, pokemon);
+                    },
+                    child: Text(
+                      pokemon.buttonText,
+                      style: const TextStyle(fontSize: 18, color: Colors.white),
+                    ),
                   ),
                 ),
               ),

@@ -11,9 +11,40 @@ class PokemonScreen extends StatefulWidget {
   State<PokemonScreen> createState() => _PokemonScreenState();
 }
 
-class _PokemonScreenState extends State<PokemonScreen> {
+class _PokemonScreenState extends State<PokemonScreen>
+    with TickerProviderStateMixin {
   final LiquidController liquidController = LiquidController();
   int currentPage = 0;
+
+  // These are kept here because LiquidSwipe recreates pages during a swipe,
+  // which would restart any animation stored in a page.
+  late final AnimationController _introController;
+  late final AnimationController _buttonController;
+
+  @override
+  void initState() {
+    super.initState();
+    const duration = Duration(milliseconds: 800);
+    _introController = AnimationController(vsync: this, duration: duration)
+      ..forward();
+    _buttonController = AnimationController(vsync: this, duration: duration)
+      ..forward();
+  }
+
+  @override
+  void dispose() {
+    _introController.dispose();
+    _buttonController.dispose();
+    super.dispose();
+  }
+
+  void _onPageChanged(int page) {
+    // LiquidSwipe also calls this when a swipe is cancelled.
+    if (page == currentPage) return;
+    setState(() => currentPage = page);
+    _introController.value = 1;
+    _buttonController.forward(from: 0);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +58,12 @@ class _PokemonScreenState extends State<PokemonScreen> {
                   (index) => PokemonPage(
                 key: ValueKey(pokemons[index].name),
                 pokemon: pokemons[index],
+                pageIndex: index,
                 isActive: currentPage == index,
+                introAnimation: _introController,
+                buttonAnimation: currentPage == index
+                    ? _buttonController
+                    : kAlwaysDismissedAnimation,
               ),
             ),
             waveType: WaveType.liquidReveal,
@@ -36,9 +72,7 @@ class _PokemonScreenState extends State<PokemonScreen> {
               height: 60,
               width: 60,
             ),
-            onPageChangeCallback: (page) {
-              setState(() => currentPage = page);
-            },
+            onPageChangeCallback: _onPageChanged,
           ),
           Positioned(
             bottom: 18,
