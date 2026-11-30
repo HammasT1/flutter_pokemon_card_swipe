@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../dialogs/pokemon_dialog.dart';
 import '../models/pokemon_model.dart';
 import 'type_badge.dart';
+import 'type_particles.dart';
 
 class PokemonPage extends StatefulWidget {
   final PokemonModel pokemon;
@@ -81,6 +82,12 @@ class _PokemonPageState extends State<PokemonPage>
       child: Stack(
         alignment: Alignment.center,
         children: [
+          Positioned.fill(
+            child: TypeParticles(
+              types: widget.pokemon.types,
+              isActive: widget.isActive,
+            ),
+          ),
           Positioned(
             top: 60,
             left: 0,

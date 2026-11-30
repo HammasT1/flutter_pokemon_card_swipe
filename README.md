@@ -46,6 +46,7 @@
 |---|---|---|
 | 🌊 | **Liquid swipe navigation** | Move between Pokémon with a fluid, liquid-reveal page transition and a Poké Ball swipe handle. |
 | 🎬 | **Entry animations** | The name, image, and button slide and fade in each time a page becomes active. |
+| ✨ | **Type particles** | Sparks, embers, bubbles, leaves, and poison bubbles move behind each Pokémon to match its types. |
 | 🏷️ | **Type badges** | Color-coded chips for each type, including dual types like Grass / Poison. |
 | 📖 | **Pokédex dialog** | An animated card with type, ability, height, weight, and a short description. |
 | 📊 | **Base-stat bars** | HP, Attack, Defense, and Speed bars that fill in when the Pokédex opens. |
@@ -107,6 +108,7 @@ lib/
 ├── widgets/
 │   ├── pokemon_page.dart      # Animated page for a single Pokémon
 │   ├── type_badge.dart        # Color-coded type chip
+│   ├── type_particles.dart    # Animated particles for each type
 │   ├── stat_bar.dart          # Animated base-stat bar
 │   └── page_indicator.dart    # Tappable page dots
 ├── dialogs/
@@ -134,7 +136,7 @@ PokemonModel(
 ),
 ```
 
-3. If it has a new type, add a color for it to `typeColors` in `lib/theme/app_colors.dart`. Otherwise its badge shows up grey.
+3. If it has a new type, add a color for it to `typeColors` in `lib/theme/app_colors.dart`. Otherwise its badge shows up grey. New types use soft glowing particles by default. To give one its own effect, add a style and paint method in `lib/widgets/type_particles.dart`.
 
 ## 🛠️ Built With
 
